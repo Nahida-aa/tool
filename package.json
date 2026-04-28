@@ -1,0 +1,17 @@
+{
+  "name": "tool",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest",
+    "turbo": "^2.9.6"
+  },
+  "peerDependencies": {
+    "typescript": "latest"
+  },
+    "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}

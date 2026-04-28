@@ -1,0 +1,64 @@
+{
+  "name": "web",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": ["./src/*"]
+  },
+  "scripts": {
+    "dev": "vite dev --port 3000",
+    "build": "vite build",
+    "start": "node .output/server/index.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsgo --noEmit",
+    "format": "biome format",
+    "lint": "biome lint",
+    "check": "biome check",
+    "intent:list": "bun x @tanstack/intent@latest list",
+    "intent:install": "bun x @tanstack/intent@latest install",
+    "intent:scaffold": "bun x @tanstack/intent@latest scaffold",
+    "intent:validate": "bun x @tanstack/intent@latest validate",
+    "intent:stale": "bun x @tanstack/intent@latest stale"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.1.1",
+    "@kobalte/core": "^0.13.11",
+    "@tanstack/router-plugin": "^1.133.21",
+    "@tanstack/solid-form": "^1.29.1",
+    "@tanstack/solid-query": "latest",
+    "@tanstack/solid-query-devtools": "latest",
+    "@tanstack/solid-router": "latest",
+    "@tanstack/solid-router-devtools": "latest",
+    "@tanstack/solid-router-ssr-query": "latest",
+    "@tanstack/solid-start": "latest",
+    "@tanstack/solid-store": "latest",
+    "@tanstack/store": "latest",
+    "class-variance-authority": "latest",
+    "clsx": "latest",
+    "lucide-solid": "^1.11.0",
+    "nitro": "^3.0.260415-beta",
+    "solid-js": "^1.9.12",
+    "tailwind-merge": "^3.0.2",
+    "tailwindcss": "^4.1.18",
+    "tailwindcss-animate": "^1.0.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.18",
+    "@biomejs/biome": "latest",
+    "@solidjs/testing-library": "^0.8.10",
+    "@tanstack/devtools-vite": "latest",
+    "jsdom": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "@typescript/native-preview": "latest",
+    "vite-plugin-solid": "latest",
+    "vitest": "latest"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "lightningcss"
+    ]
+  }
+}
