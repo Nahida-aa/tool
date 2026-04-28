@@ -10,43 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ToolsImageRouteImport } from './routes/tools/image.convert.tsx'
+import { Route as ToolsImageConvertRouteImport } from './routes/tools/image.convert'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ToolsImageRoute = ToolsImageRouteImport.update({
-  id: '/tools/image',
-  path: '/tools/image',
+const ToolsImageConvertRoute = ToolsImageConvertRouteImport.update({
+  id: '/tools/image/convert',
+  path: '/tools/image/convert',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/tools/image': typeof ToolsImageRoute
+  '/tools/image/convert': typeof ToolsImageConvertRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/tools/image': typeof ToolsImageRoute
+  '/tools/image/convert': typeof ToolsImageConvertRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/tools/image': typeof ToolsImageRoute
+  '/tools/image/convert': typeof ToolsImageConvertRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/tools/image'
+  fullPaths: '/' | '/tools/image/convert'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/tools/image'
-  id: '__root__' | '/' | '/tools/image'
+  to: '/' | '/tools/image/convert'
+  id: '__root__' | '/' | '/tools/image/convert'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ToolsImageRoute: typeof ToolsImageRoute
+  ToolsImageConvertRoute: typeof ToolsImageConvertRoute
 }
 
 declare module '@tanstack/solid-router' {
@@ -58,11 +58,11 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tools/image': {
-      id: '/tools/image'
-      path: '/tools/image'
-      fullPath: '/tools/image'
-      preLoaderRoute: typeof ToolsImageRouteImport
+    '/tools/image/convert': {
+      id: '/tools/image/convert'
+      path: '/tools/image/convert'
+      fullPath: '/tools/image/convert'
+      preLoaderRoute: typeof ToolsImageConvertRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -70,7 +70,7 @@ declare module '@tanstack/solid-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ToolsImageRoute: ToolsImageRoute,
+  ToolsImageConvertRoute: ToolsImageConvertRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

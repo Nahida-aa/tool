@@ -44,14 +44,14 @@
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.1.18",
-    "@biomejs/biome": "latest",
+    "@biomejs/biome": "2.4.13",
     "@solidjs/testing-library": "^0.8.10",
+    "@tailwindcss/vite": "^4.1.18",
     "@tanstack/devtools-vite": "latest",
+    "@typescript/native-preview": "latest",
     "jsdom": "latest",
     "typescript": "latest",
     "vite": "latest",
-    "@typescript/native-preview": "latest",
     "vite-plugin-solid": "latest",
     "vitest": "latest"
   },

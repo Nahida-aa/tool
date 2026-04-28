@@ -6,7 +6,7 @@ import { Button } from '#/components/ui/button.tsx';
 import { useAppForm } from '#/components/uix/form/useAppForm.tsx';
 import { Form, SubmitButton } from '#/components/uix/form/form.tsx';
 
-export const Route = createFileRoute('/tools/image')({ component: ImageTool })
+export const Route = createFileRoute('/tools/image/convert')({ component: ImageTool })
 
 function formatSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`
@@ -30,11 +30,12 @@ function ImageTool() {
       width: 800,
       height: 600,
       format: 'image/webp',
+      cornerRadius: 0,
     },
     onSubmit: async ({ value }) => {
       if (!sourceImage()) return
 
-      const { width: w, height: h, format: fmt } = value
+      const { width: w, height: h, format: fmt, cornerRadius: cr } = value
 
       if (fmt === 'image/x-icon') {
         const targetSize = Math.min(w, h)
@@ -51,6 +52,20 @@ function ImageTool() {
         canvas.width = w
         canvas.height = h
         const ctx = canvas.getContext('2d')!
+
+        if (cr > 0) {
+          const radius = Math.min(cr, w / 2, h / 2)
+          ctx.beginPath()
+          ctx.moveTo(radius, 0)
+          ctx.lineTo(w - radius, 0)
+          ctx.arcTo(w, 0, w, radius, radius)
+          ctx.arcTo(w, h, w - radius, h, radius)
+          ctx.arcTo(0, h, 0, h - radius, radius)
+          ctx.arcTo(0, 0, radius, 0, radius)
+          ctx.closePath()
+          ctx.clip()
+        }
+
         ctx.drawImage(sourceImage()!, 0, 0, w, h)
         const blob = await new Promise<Blob>((resolve) => {
           canvas.toBlob((b) => resolve(b!)!, fmt, 0.92)
@@ -63,6 +78,7 @@ function ImageTool() {
   const width = () => form.getFieldValue('width') as number
   const height = () => form.getFieldValue('height') as number
   const formatValue = () => form.getFieldValue('format') as string
+  const cornerRadius = () => form.getFieldValue('cornerRadius') as number
 
   const formatExt = () => {
     if (formatValue() === 'image/x-icon') return 'ico'
@@ -110,7 +126,8 @@ function ImageTool() {
     const a = document.createElement('a')
     a.href = outputUrl()!
     const baseName = fileName().replace(/\.[^.]+$/, '')
-    a.download = `${baseName}.${formatExt()}`
+    const suffix = cornerRadius() > 0 ? '-cropped' : ''
+    a.download = `${baseName}${suffix}.${formatExt()}`
     a.click()
   }
 
@@ -175,7 +192,6 @@ function ImageTool() {
             </div>
           </div>
             <Form onSubmit={form.handleSubmit}>
-
           <div class="flex gap-4 my-4">
             <form.Field
               name="width"
@@ -226,6 +242,23 @@ function ImageTool() {
                 </div>
               )}
             />
+            <form.Field
+              name="cornerRadius"
+              children={(field) => (
+                <div class="flex gap-1 items-center">
+                  <label >圆角:</label>
+                  <input
+                    type="number"
+                    value={field().state.value}
+                    onInput={(e) => field().handleChange(Number(e.target.value))}
+                    onBlur={field().handleBlur}
+                    class="border rounded px-3 py-2 w-24"
+                    min="0"
+                  />
+                  <span class="text-sm text-muted-foreground">px</span>
+                </div>
+              )}
+            />
           </div>
           		<form.Subscribe
 			selector={(state) => {
@@ -259,7 +292,7 @@ function ImageTool() {
               <div class="grid gap-2 text-sm">
                 <div>
                   <span class="text-muted-foreground">文件名：</span>
-                  {fileName().replace(/\.[^.]+$/, '')}.{formatExt()}
+                  {fileName().replace(/\.[^.]+$/, '')}{cornerRadius() > 0 ? '-cropped' : ''}.{formatExt()}
                 </div>
                 <Show when={formatValue() !== 'image/x-icon'}>
                   <div>
@@ -269,6 +302,12 @@ function ImageTool() {
                   <div>
                     <span class="text-muted-foreground">高度：</span>
                     {height()} px
+                  </div>
+                </Show>
+                <Show when={cornerRadius() > 0}>
+                  <div>
+                    <span class="text-muted-foreground">圆角：</span>
+                    {cornerRadius()} px
                   </div>
                 </Show>
                 <Show when={formatValue() === 'image/x-icon'}>
