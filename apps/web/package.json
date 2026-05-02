@@ -1,12 +1,13 @@
 {
   "name": "web",
   "private": true,
+  "version": "0.0.1",
   "type": "module",
   "imports": {
     "#/*": ["./src/*"]
   },
   "scripts": {
-    "dev": "vite dev --port 3000",
+    "dev": "vite dev --port 9004",
     "build": "vite build",
     "start": "node .output/server/index.mjs",
     "preview": "vite preview",
@@ -23,6 +24,7 @@
   },
   "dependencies": {
     "@fontsource/inter": "^5.1.1",
+    "@inlang/paraglide-js": "^2.18.0",
     "@kobalte/core": "^0.13.11",
     "@tanstack/router-plugin": "^1.133.21",
     "@tanstack/solid-form": "^1.29.1",

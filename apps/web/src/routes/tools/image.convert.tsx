@@ -2,9 +2,8 @@ import { createFileRoute } from '@tanstack/solid-router'
 import { createSignal, Show } from 'solid-js'
 import { createForm } from '@tanstack/solid-form'
 import { createIcoBlob, getIcoSizes, formatIcoSizes, parseIcoSizes, renderToPngData } from './-lib/ico'
-import { Button } from '#/components/ui/button.tsx';
-import { useAppForm } from '#/components/uix/form/useAppForm.tsx';
 import { Form, SubmitButton } from '#/components/uix/form/form.tsx';
+import { ImagePreview } from './-comp/image-preview'
 
 export const Route = createFileRoute('/tools/image/convert')({ component: ImageTool })
 
@@ -152,45 +151,16 @@ function ImageTool() {
         </div>
 
         <Show when={imageUrl()}>
-          <div class="flex gap-8 mt-4">
-            <div class="w-48">
-              <img
-                src={imageUrl()!}
-                alt="Preview"
-                class="max-w-full border rounded"
-              />
-            </div>
-            <div class="grid gap-2 text-sm">
-              <div>
-                <span class="text-muted-foreground">文件名：</span>
-                {fileName()}
-              </div>
-              <Show when={sourceFormat() !== 'image/x-icon'}>
-                <div>
-                  <span class="text-muted-foreground">宽度：</span>
-                  {sourceWidth()} px
-                </div>
-                <div>
-                  <span class="text-muted-foreground">高度：</span>
-                  {sourceHeight()} px
-                </div>
-              </Show>
-              <Show when={sourceFormat() === 'image/x-icon' && sourceIcoSizes().length > 0}>
-                <div>
-                  <span class="text-muted-foreground">包含尺寸：</span>
-                  {sourceIcoSizes().join(', ')} px
-                </div>
-              </Show>
-              <div>
-                <span class="text-muted-foreground">格式：</span>
-                {sourceFormat()}
-              </div>
-              <div>
-                <span class="text-muted-foreground">大小：</span>
-                {formatSize(fileSize())}
-              </div>
-            </div>
-          </div>
+          <ImagePreview
+            src={imageUrl()!}
+            alt="Preview"
+            fileName={fileName()}
+            width={sourceWidth()}
+            height={sourceHeight()}
+            format={sourceFormat()}
+            fileSize={formatSize(fileSize())}
+            sizes={sourceIcoSizes()}
+          />
             <Form onSubmit={form.handleSubmit}>
           <div class="flex gap-4 my-4">
             <form.Field
@@ -273,7 +243,7 @@ function ImageTool() {
 					label="转换"
 					type="submit"
 					disabled={
-						(state().isSubmitting || !state().canSubmit )
+						(state().isSubmitting || !state().canSubmit)
 					}
           isPending={state().isSubmitting}
 				/>)
@@ -285,43 +255,30 @@ function ImageTool() {
         <Show when={outputUrl()}>
           <div class="mt-6 border-t pt-4">
             <h2 class="text-xl font-semibold mb-4">目标信息</h2>
-            <div class="flex gap-8">
-              <div class="w-48">
-                <img src={outputUrl()!} alt="Output" class="max-w-full border rounded" />
-              </div>
-              <div class="grid gap-2 text-sm">
-                <div>
-                  <span class="text-muted-foreground">文件名：</span>
-                  {fileName().replace(/\.[^.]+$/, '')}{cornerRadius() > 0 ? '-cropped' : ''}.{formatExt()}
-                </div>
-                <Show when={formatValue() !== 'image/x-icon'}>
-                  <div>
-                    <span class="text-muted-foreground">宽度：</span>
-                    {width()} px
-                  </div>
-                  <div>
-                    <span class="text-muted-foreground">高度：</span>
-                    {height()} px
-                  </div>
-                </Show>
-                <Show when={cornerRadius() > 0}>
-                  <div>
-                    <span class="text-muted-foreground">圆角：</span>
-                    {cornerRadius()} px
-                  </div>
-                </Show>
-                <Show when={formatValue() === 'image/x-icon'}>
-                  <div>
-                    <span class="text-muted-foreground">包含尺寸：</span>
-                    {formatIcoSizes(Math.min(width(), height()))} px
-                  </div>
-                </Show>
-                <div>
-                  <span class="text-muted-foreground">格式：</span>
-                  {formatValue()}
-                </div>
-              </div>
-            </div>
+            <ImagePreview
+              src={outputUrl()!}
+              alt="Output"
+              fileName={fileName().replace(/\.[^.]+$/, '') + (cornerRadius() > 0 ? '-cropped' : '') + '.' + formatExt()}
+              width={width()}
+              height={height()}
+              format={formatValue()}
+              extraInfo={
+                <>
+                  <Show when={cornerRadius() > 0}>
+                    <div>
+                      <span class="text-muted-foreground">圆角：</span>
+                      {cornerRadius()} px
+                    </div>
+                  </Show>
+                  <Show when={formatValue() === 'image/x-icon'}>
+                    <div>
+                      <span class="text-muted-foreground">包含尺寸：</span>
+                      {formatIcoSizes(Math.min(width(), height()))} px
+                    </div>
+                  </Show>
+                </>
+              }
+            />
             <button
               onClick={handleDownload}
               class="mt-4 bg-green-600 text-white px-6 py-2 rounded hover:opacity-90"
