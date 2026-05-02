@@ -1,4 +1,3 @@
-'use client';
 import { useRouter } from '@tanstack/solid-router';
 import type { VariantProps } from 'class-variance-authority';
 import { ArrowLeft, ArrowLeftIcon } from 'lucide-solid';

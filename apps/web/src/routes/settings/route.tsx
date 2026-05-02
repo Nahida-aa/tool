@@ -33,7 +33,6 @@ function RouteComponent() {
 					<nav class="flex gap-1 flex-col">
 						{baseItems.map((item) => (
 							<NoStyleLink
-								key={item.value}
 								to={item.value}
 								search={true}
 								replace
