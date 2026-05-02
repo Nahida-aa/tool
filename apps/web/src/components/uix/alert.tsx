@@ -1,5 +1,7 @@
+import { splitProps } from 'solid-js';
 import { CheckCircle2, CircleX, Info, TriangleAlert } from 'lucide-solid';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
+import type { ComponentProps, JSX } from 'solid-js';
 
 // 图标映射表
 const variantIcons = {
@@ -9,21 +11,24 @@ const variantIcons = {
 	destructive: CircleX,
 } as const;
 
-type AlertProps = Parameters<typeof Alert>[0];
+type UxAlertVariant = keyof typeof variantIcons;
 
-export function UxAlert(props: Omit<AlertProps, 'title'> & {
+export function UxAlert(allProps: Omit<ComponentProps<typeof Alert>, 'title' | 'variant'> & {
 	title?: JSX.Element;
 	description?: JSX.Element;
 	icon?: JSX.Element;
+	variant?: UxAlertVariant;
 }) {
-	const variant = props.variant || 'info';
-	const Icon = variantIcons[variant] ?? Info;
-	return (
-		<Alert className={props.className} variant={variant} {...props}>
-			{props.icon ? props.icon : <Icon />}
+	const [local, others] = splitProps(allProps, ['title', 'description', 'icon', 'variant']);
+	const Icon = variantIcons[local.variant || 'info'];
+	const alertVariant = local.variant === 'destructive' ? 'destructive' : 'default';
 
-			{props.title && <AlertTitle>{props.title}</AlertTitle>}
-			<AlertDescription>{props.description}</AlertDescription>
+	return (
+		<Alert  variant={alertVariant} {...others}>
+			{local.icon ? local.icon : <Icon />}
+
+			{local.title && <AlertTitle>{local.title}</AlertTitle>}
+			<AlertDescription>{local.description}</AlertDescription>
 		</Alert>
 	);
 }

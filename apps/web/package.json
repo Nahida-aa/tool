@@ -23,6 +23,7 @@
     "intent:stale": "bun x @tanstack/intent@latest stale"
   },
   "dependencies": {
+    "@corvu/resizable": "^0.2.5",
     "@fontsource/inter": "^5.1.1",
     "@inlang/paraglide-js": "^2.18.0",
     "@kobalte/core": "^0.13.11",
