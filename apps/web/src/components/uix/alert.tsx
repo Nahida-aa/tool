@@ -1,6 +1,6 @@
 import { splitProps } from 'solid-js';
 import { CheckCircle2, CircleX, Info, TriangleAlert } from 'lucide-solid';
-import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
+import { Alert, AlertDescription, AlertTitle } from '#/components/ui/alert';
 import type { ComponentProps, JSX } from 'solid-js';
 
 // 图标映射表

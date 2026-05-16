@@ -1,7 +1,5 @@
-'use client';
-
-import { type ComponentProps, createSignal, onMount } from 'solid-js';
-import { cn } from '../../lib/utils';
+import { type ComponentProps, createSignal, onMount, splitProps } from 'solid-js';
+import { cn } from '../lib/utils';
 
 export function Label(props: ComponentProps<'label'>) {
 	return (
@@ -17,14 +15,12 @@ export function Label(props: ComponentProps<'label'>) {
 }
 
 export function Description({
-	size = 'sm',
-	maxLine = 2,
-	children,
 	...props
 }: ComponentProps<'p'> & {
 	size?: 'sm' | 'md' | 'lg';
 	maxLine?: number;
 }) {
+	const [p, others] = splitProps(props, ["class", 'size', 'maxLine', 'children'])
 	const [isClamped, setIsClamped] = createSignal(false);
 	let textRef: HTMLParagraphElement | undefined;
 	const [isExpanded, setIsExpanded] = createSignal(false);
@@ -42,17 +38,17 @@ export function Description({
 	return (
 		<div>
 			<p
-				{...props}
+				{...others}
 				ref={textRef}
 				class={cn(
 					'text-sm  whitespace-pre-wrap wrap-break-word text-secondary-foreground',
 					{
-						'text-base leading-[1.15] text-foreground': size === 'md',
+						'text-base leading-[1.15] text-foreground': (p.size || 'md') === 'md',
 					},
-					!isExpanded && `line-clamp-${maxLine}`,
-					props.class,
+					!isExpanded && `line-clamp-${p.maxLine}`,
+					p.class,
 				)}
-				children={children}
+				children={p.children}
 			/>
 			{(isClamped() || isExpanded()) && (
 				<button

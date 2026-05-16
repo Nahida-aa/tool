@@ -1,5 +1,4 @@
 import { Laptop, Moon, Sun } from 'lucide-solid';
-import { useTheme } from '#/components/app/theme-provider.tsx';
 import { Button } from '#/components/ui/button';
 import {
 	DropdownMenu,
@@ -7,6 +6,7 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from '#/components/ui/dropdown-menu';
+import { useTheme } from '@repo/ui/theme';
 
 export function ModeToggle() {
 	const { theme, setTheme } = useTheme();
@@ -32,9 +32,9 @@ export function ModeToggle() {
 					<Moon class="mr-2 size-4" />
 					<span>Dark</span>
 				</DropdownMenuItem>
-				<DropdownMenuItem onSelect={() => setTheme('system')}>
+				<DropdownMenuItem onSelect={() => setTheme('auto')}>
 					<Laptop class="mr-2 size-4" />
-					<span>System</span>
+					<span>Auto</span>
 				</DropdownMenuItem>
 			</DropdownMenuContent>
 		</DropdownMenu>
