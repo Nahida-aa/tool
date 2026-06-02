@@ -8,5 +8,4 @@ dist-ssr
 .tanstack
 .wrangler
 .output
-.vinxi
 __unconfig*

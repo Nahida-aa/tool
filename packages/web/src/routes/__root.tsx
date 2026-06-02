@@ -15,6 +15,7 @@ import { Suspense } from 'solid-js'
 
 import styleCss from '../styles.css?url'
 import { ThemeProvider, themeScript } from '@repo/ui/theme';
+import { Devtools } from '@repo/ui-solid/app/devtools';
 
 export const Route = createRootRouteWithContext()({
   head: () => ({
@@ -31,12 +32,12 @@ function RootComponent() {
         <HydrationScript />
         <HeadContent />
       </head>
-      <body>
+      <body class="h-svh">
         <Suspense>
           <ThemeProvider>
           <Outlet />
           </ThemeProvider>
-          <TanStackRouterDevtools />
+          <Devtools />
         </Suspense>
         <Scripts />
       </body>

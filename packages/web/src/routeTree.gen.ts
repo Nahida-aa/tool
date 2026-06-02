@@ -13,7 +13,8 @@ import { Route as SettingsRouteRouteImport } from './routes/settings/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SettingsIndexRouteImport } from './routes/settings/index'
 import { Route as SettingsAppearanceRouteImport } from './routes/settings/appearance'
-import { Route as ToolsImageConvertRouteImport } from './routes/tools/image.convert'
+import { Route as ToolsSearchIndexRouteImport } from './routes/tools/search/index'
+import { Route as ToolsImageConvertRouteImport } from './routes/tools/image/convert'
 
 const SettingsRouteRoute = SettingsRouteRouteImport.update({
   id: '/settings',
@@ -35,6 +36,11 @@ const SettingsAppearanceRoute = SettingsAppearanceRouteImport.update({
   path: '/appearance',
   getParentRoute: () => SettingsRouteRoute,
 } as any)
+const ToolsSearchIndexRoute = ToolsSearchIndexRouteImport.update({
+  id: '/tools/search/',
+  path: '/tools/search/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsImageConvertRoute = ToolsImageConvertRouteImport.update({
   id: '/tools/image/convert',
   path: '/tools/image/convert',
@@ -47,12 +53,14 @@ export interface FileRoutesByFullPath {
   '/settings/appearance': typeof SettingsAppearanceRoute
   '/settings/': typeof SettingsIndexRoute
   '/tools/image/convert': typeof ToolsImageConvertRoute
+  '/tools/search/': typeof ToolsSearchIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/settings/appearance': typeof SettingsAppearanceRoute
   '/settings': typeof SettingsIndexRoute
   '/tools/image/convert': typeof ToolsImageConvertRoute
+  '/tools/search': typeof ToolsSearchIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -61,6 +69,7 @@ export interface FileRoutesById {
   '/settings/appearance': typeof SettingsAppearanceRoute
   '/settings/': typeof SettingsIndexRoute
   '/tools/image/convert': typeof ToolsImageConvertRoute
+  '/tools/search/': typeof ToolsSearchIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -70,8 +79,14 @@ export interface FileRouteTypes {
     | '/settings/appearance'
     | '/settings/'
     | '/tools/image/convert'
+    | '/tools/search/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/settings/appearance' | '/settings' | '/tools/image/convert'
+  to:
+    | '/'
+    | '/settings/appearance'
+    | '/settings'
+    | '/tools/image/convert'
+    | '/tools/search'
   id:
     | '__root__'
     | '/'
@@ -79,12 +94,14 @@ export interface FileRouteTypes {
     | '/settings/appearance'
     | '/settings/'
     | '/tools/image/convert'
+    | '/tools/search/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SettingsRouteRoute: typeof SettingsRouteRouteWithChildren
   ToolsImageConvertRoute: typeof ToolsImageConvertRoute
+  ToolsSearchIndexRoute: typeof ToolsSearchIndexRoute
 }
 
 declare module '@tanstack/solid-router' {
@@ -117,6 +134,13 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof SettingsAppearanceRouteImport
       parentRoute: typeof SettingsRouteRoute
     }
+    '/tools/search/': {
+      id: '/tools/search/'
+      path: '/tools/search'
+      fullPath: '/tools/search/'
+      preLoaderRoute: typeof ToolsSearchIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/image/convert': {
       id: '/tools/image/convert'
       path: '/tools/image/convert'
@@ -145,17 +169,17 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SettingsRouteRoute: SettingsRouteRouteWithChildren,
   ToolsImageConvertRoute: ToolsImageConvertRoute,
+  ToolsSearchIndexRoute: ToolsSearchIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
 
 import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
+import type { createStart } from '@tanstack/solid-start'
 declare module '@tanstack/solid-start' {
   interface Register {
     ssr: true
     router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
   }
 }

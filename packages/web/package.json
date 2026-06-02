@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite dev --port 9004",
-    "build": "vite build",
+    "build": "vite build && tsgo --noEmit",
     "start": "node .output/server/index.mjs",
     "preview": "vite preview",
     "test": "vitest run",
@@ -39,6 +39,7 @@
     "@tanstack/store": "latest",
     "class-variance-authority": "latest",
     "@repo/ui": "workspace:*",
+    "@repo/ui-solid": "workspace:*",
     "@repo/shared": "workspace:*",
     "clsx": "latest",
     "lucide-solid": "^1.11.0",
@@ -50,6 +51,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.13",
+    "@cloudflare/vite-plugin": "^1.39.1",
     "@solidjs/testing-library": "^0.8.10",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/devtools-vite": "latest",
@@ -58,7 +60,8 @@
     "typescript": "latest",
     "vite": "latest",
     "vite-plugin-solid": "latest",
-    "vitest": "latest"
+    "vitest": "latest",
+    "wrangler": "^4.96.0"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

@@ -8,10 +8,9 @@
     "turbo": "^2.9.6"
   },
   "peerDependencies": {
-    "typescript": "latest"
+    "@typescript/native-preview": "latest"
   },
-    "workspaces": [
-    "apps/*",
+  "workspaces": [
     "packages/*"
   ]
 }
